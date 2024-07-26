@@ -27,9 +27,24 @@ const LoginPage = ({ onLogin }) => {
         console.log(result);
 
         onLogin(result);
+        sendNotification(email);
       }
     } catch (error) {
       console.error('Login failed:', error);
+    }
+  };
+
+  const sendNotification = async (email) => {
+    try {
+      await fetch('https://l8yv0m149d.execute-api.us-east-1.amazonaws.com/prod/notify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email })
+      });
+    } catch (error) {
+      console.error('Error sending notification:', error);
     }
   };
 

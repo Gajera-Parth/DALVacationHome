@@ -94,7 +94,24 @@ const Signup = () => {
 
       setCognitoUser(result.user);
       setOpen(true);
+      sendNotification(name, email);
     });
+  };
+
+  const sendNotification = async (name, email) => {
+    try {
+      const response = await fetch('https://25kl6c7kad.execute-api.us-east-1.amazonaws.com/prod/notify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, name })
+      });
+      if (!response.ok) throw new Error('Failed to send notification');
+      console.log('Notification sent successfully');
+    } catch (error) {
+      console.error('Error sending notification:', error);
+    }
   };
 
   const handleConfirmSignup = () => {
